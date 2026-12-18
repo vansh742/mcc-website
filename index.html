@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCC — Matoshri Coaching Classes | Khamgaon</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fff5f5',
+              100: '#ffe3e3',
+              200: '#ffc9c9',
+              300: '#ffa8a8',
+              400: '#ff6b6b',
+              500: '#ef5350',
+              600: '#e53935',
+              700: '#d32f2f',
+            },
+            ink: {
+              900: '#1e2432',
+              700: '#374151',
+              500: '#6b7280',
+              400: '#9ca3af',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f5f5f6;
+      color: #1e2432;
+    }
+    .page-view {
+      animation: pageFade 0.2s ease-out;
+    }
+    @keyframes pageFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .nav-active {
+      color: #e53935 !important;
+      font-weight: 600 !important;
+    }
+  </style>
+</head>
+<body class="bg-[#f5f5f6] text-ink-900 min-h-screen flex flex-col antialiased selection:bg-brand-100 selection:text-brand-700">
+
+  <!-- Shared Header / Navigation -->
+  <header id="siteHeader" class="sticky top-0 z-40 bg-[#f5f5f6]/95 backdrop-blur-md border-b border-gray-200/70 transition-all">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="flex items-center justify-between h-20">
+        <!-- Top-Left: MCC Logo + Class Name -->
+        <a href="#/home" data-route="home" class="flex items-center gap-3 shrink-0 group">
+          <img src="assets/mcc-logo.png" alt="MCC Logo" class="h-11 w-11 sm:h-12 sm:w-12 rounded-full object-contain bg-white p-0.5 shadow-sm ring-1 ring-gray-200/80">
+          <div class="leading-tight">
+            <div class="text-base sm:text-lg font-extrabold tracking-tight text-[#111214] group-hover:text-brand-600 transition">Matoshri Coaching Classes</div>
+            <div class="text-[11px] font-medium text-ink-500">Khamgaon · Est. 2016</div>
+          </div>
+        </a>
+
+        <!-- Desktop Multi-Page Navigation -->
+        <nav class="hidden lg:flex items-center gap-7 text-[14px] font-medium text-ink-700">
+          <a href="#/home" data-route="home" class="nav-link hover:text-brand-600 transition">Home</a>
+          <a href="#/about" data-route="about" class="nav-link hover:text-brand-600 transition">About Us</a>
+          <a href="#/courses" data-route="courses" class="nav-link hover:text-brand-600 transition">Courses</a>
+          <a href="#/faculty" data-route="faculty" class="nav-link hover:text-brand-600 transition">Faculty</a>
+          <a href="#/results" data-route="results" class="nav-link hover:text-brand-600 transition">Results</a>
+          <a href="#/contact" data-route="contact" class="nav-link hover:text-brand-600 transition">Contact</a>
+        </nav>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-3">
+          <button id="openSavedBtn" type="button" title="Saved Enquiries" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-ink-500 hover:text-brand-600 px-2.5 py-2 rounded-lg transition">
+            <i data-lucide="inbox" class="w-4 h-4"></i>
+            <span id="savedCountBadge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-brand-100 text-brand-700 font-bold text-[10px]">0</span>
+          </button>
+          <button type="button" data-open-enquiry class="hidden sm:inline-flex items-center justify-center bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-6 py-2.5 rounded-lg shadow-sm transition">
+            Register
+          </button>
+          <button id="mobileMenuBtn" type="button" aria-label="Toggle menu" class="lg:hidden inline-flex items-center justify-center p-2 rounded-lg text-ink-700 hover:bg-white transition">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-gray-200/70 shadow-lg">
+      <div class="px-5 py-4 space-y-1">
+        <a href="#/home" data-route="home" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-ink-900 hover:bg-brand-50 hover:text-brand-600">Home</a>
+        <a href="#/about" data-route="about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-ink-900 hover:bg-brand-50 hover:text-brand-600">About Us</a>
+        <a href="#/courses" data-route="courses" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-ink-900 hover:bg-brand-50 hover:text-brand-600">Courses</a>
+        <a href="#/faculty" data-route="faculty" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-ink-900 hover:bg-brand-50 hover:text-brand-600">Faculty</a>
+        <a href="#/results" data-route="results" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-ink-900 hover:bg-brand-50 hover:text-brand-600">Results</a>
+        <a href="#/contact" data-route="contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-ink-900 hover:bg-brand-50 hover:text-brand-600">Contact</a>
+        <div class="pt-2">
+          <button type="button" data-open-enquiry class="w-full bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold py-2.5 rounded-lg transition">
+            Register
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Multi-Page Container -->
+  <main class="flex-1">
+
+    <!-- ==================== PAGE 1: HOME ==================== -->
+    <section id="page-home" class="page-view bg-[#f5f5f6]">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-10 pb-16 lg:pt-16 lg:pb-24">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          <!-- Left Column -->
+          <div class="lg:col-span-6 space-y-6">
+            <h1 class="text-4xl sm:text-5xl lg:text-[52px] font-bold tracking-tight leading-[1.15]">
+              <span class="block text-[#5b6478]">Best Learning</span>
+              <span class="block text-ink-900">Coaching Institute</span>
+              <span class="block text-brand-600">for Your Future</span>
+            </h1>
+
+            <p class="text-[15px] sm:text-base text-ink-500 leading-relaxed max-w-md">
+              Focused small-batch guidance in Shivalay Vihar, Khamgaon for Class 9th &amp; 10th (Foundation + Academic) and Class 11th &amp; 12th (JEE, NEET, MHT-CET).
+            </p>
+
+            <!-- Hero Search Bar (Navigates to Courses page with query) -->
+            <form id="heroSearchForm" class="flex flex-col sm:flex-row max-w-lg rounded-lg overflow-hidden bg-white shadow-sm ring-1 ring-gray-200/80 focus-within:ring-2 focus-within:ring-brand-400 transition">
+              <div class="flex items-center flex-1 px-4 py-3 sm:py-0 gap-2.5">
+                <i data-lucide="search" class="w-4 h-4 text-ink-400 shrink-0"></i>
+                <input id="heroSearchInput" type="text" placeholder="What do you want to learn?" class="w-full text-sm text-ink-900 placeholder:text-ink-400 focus:outline-none bg-transparent">
+              </div>
+              <button type="submit" class="bg-[#111214] hover:bg-brand-600 text-white text-sm font-semibold px-6 py-3.5 transition shrink-0">
+                Search Course
+              </button>
+            </form>
+
+            <!-- Quick Course Pills -->
+            <div class="flex flex-wrap items-center gap-2 pt-1 text-xs text-ink-500">
+              <span>Popular:</span>
+              <button type="button" data-quick-search="Class 9" class="px-2.5 py-1 rounded-full bg-white hover:bg-brand-50 hover:text-brand-600 border border-gray-200 transition">Class 9</button>
+              <button type="button" data-quick-search="Class 10" class="px-2.5 py-1 rounded-full bg-white hover:bg-brand-50 hover:text-brand-600 border border-gray-200 transition">Class 10</button>
+              <button type="button" data-quick-search="JEE" class="px-2.5 py-1 rounded-full bg-white hover:bg-brand-50 hover:text-brand-600 border border-gray-200 transition">JEE</button>
+              <button type="button" data-quick-search="NEET" class="px-2.5 py-1 rounded-full bg-white hover:bg-brand-50 hover:text-brand-600 border border-gray-200 transition">NEET</button>
+              <button type="button" data-quick-search="MHT-CET" class="px-2.5 py-1 rounded-lg sm:rounded-full bg-white hover:bg-brand-50 hover:text-brand-600 border border-gray-200 transition">MHT-CET</button>
+            </div>
+          </div>
+
+          <!-- Right Column: Staggered Rounded Photos + Overlapping Soft-Red Card -->
+          <div class="lg:col-span-6 relative">
+            <div class="relative mx-auto max-w-lg lg:max-w-none flex items-end gap-4 sm:gap-5 pt-4 pb-10 sm:pb-12">
+              <div class="w-[46%] rounded-xl overflow-hidden shadow-md bg-white">
+                <img src="assets/hero-mentor.png" alt="Mentor guiding students at Matoshri Coaching Classes" class="w-full h-[250px] sm:h-[300px] object-cover object-center">
+              </div>
+              <div class="w-[54%] rounded-xl overflow-hidden shadow-md bg-white -translate-y-10 sm:-translate-y-14">
+                <img src="assets/hero-classroom.png" alt="Modern study room at Matoshri Coaching Classes" class="w-full h-[270px] sm:h-[325px] object-cover object-center">
+              </div>
+              <div class="absolute bottom-14 sm:bottom-16 left-[34%] sm:left-[36%] z-10 bg-brand-500 text-white rounded-xl px-5 py-4 shadow-xl shadow-brand-500/25 max-w-[250px]">
+                <ul class="space-y-2 text-[13px] font-medium leading-snug">
+                  <li class="flex items-start gap-2">
+                    <i data-lucide="check" class="w-4 h-4 shrink-0 mt-0.5"></i>
+                    <span>Focused small batches</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i data-lucide="check" class="w-4 h-4 shrink-0 mt-0.5"></i>
+                    <span>Dedicated expert teachers</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Explore Pages Strip -->
+      <div class="bg-white border-t border-gray-200/70 py-12">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <a href="#/courses" data-route="courses" class="group p-5 rounded-2xl bg-[#f9f9fb] hover:bg-brand-50 border border-gray-100 hover:border-brand-200 transition">
+              <div class="w-10 h-10 rounded-xl bg-[#111214] text-white group-hover:bg-brand-600 transition flex items-center justify-center mb-3">
+                <i data-lucide="book-open" class="w-5 h-5"></i>
+              </div>
+              <div class="font-bold text-ink-900 group-hover:text-brand-600 transition flex items-center justify-between">
+                <span>Courses</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </div>
+              <p class="text-xs text-ink-500 mt-1">Class 9–10 Foundation &amp; 11–12 JEE, NEET, MHT-CET.</p>
+            </a>
+
+            <a href="#/faculty" data-route="faculty" class="group p-5 rounded-2xl bg-[#f9f9fb] hover:bg-brand-50 border border-gray-100 hover:border-brand-200 transition">
+              <div class="w-10 h-10 rounded-xl bg-[#111214] text-white group-hover:bg-brand-600 transition flex items-center justify-center mb-3">
+                <i data-lucide="users" class="w-5 h-5"></i>
+              </div>
+              <div class="font-bold text-ink-900 group-hover:text-brand-600 transition flex items-center justify-between">
+                <span>Our Faculty</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </div>
+              <p class="text-xs text-ink-500 mt-1">Meet our experienced Mathematics &amp; Science educators.</p>
+            </a>
+
+            <a href="#/results" data-route="results" class="group p-5 rounded-2xl bg-[#f9f9fb] hover:bg-brand-50 border border-gray-100 hover:border-brand-200 transition">
+              <div class="w-10 h-10 rounded-xl bg-[#111214] text-white group-hover:bg-brand-600 transition flex items-center justify-center mb-3">
+                <i data-lucide="trophy" class="w-5 h-5"></i>
+              </div>
+              <div class="font-bold text-ink-900 group-hover:text-brand-600 transition flex items-center justify-between">
+                <span>Results</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </div>
+              <p class="text-xs text-ink-500 mt-1">Space reserved to showcase student toppers &amp; scores.</p>
+            </a>
+
+            <a href="#/contact" data-route="contact" class="group p-5 rounded-2xl bg-[#f9f9fb] hover:bg-brand-50 border border-gray-100 hover:border-brand-200 transition">
+              <div class="w-10 h-10 rounded-xl bg-[#111214] text-white group-hover:bg-brand-600 transition flex items-center justify-center mb-3">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div class="font-bold text-ink-900 group-hover:text-brand-600 transition flex items-center justify-between">
+                <span>Contact Us</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </div>
+              <p class="text-xs text-ink-500 mt-1">Visit Shivalay Vihar, Khamgaon or book a demo.</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: ABOUT US ==================== -->
+    <section id="page-about" class="page-view hidden bg-white">
+      <div class="bg-[#f5f5f6] border-b border-gray-200/70 py-14">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+          <span class="text-xs font-semibold uppercase tracking-widest text-brand-600">About MCC</span>
+          <h1 class="text-3xl sm:text-4xl font-bold text-ink-900 mt-2 tracking-tight">The Future Begins Here</h1>
+          <p class="text-ink-500 mt-3 max-w-2xl text-base leading-relaxed">
+            Established in 2016 in Shivalay Vihar, Khamgaon, Matoshri Coaching Classes is built on a simple commitment: keep batches focused so every student receives direct attention and strong conceptual clarity.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 space-y-16">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl overflow-hidden shadow-md bg-white p-2 border border-gray-100">
+              <img src="assets/study-desk.png" alt="Mathematics and science study materials" class="w-full h-auto rounded-xl object-cover aspect-[4/3]">
+            </div>
+          </div>
+          <div class="lg:col-span-7 space-y-6">
+            <h2 class="text-2xl sm:text-3xl font-bold text-ink-900 tracking-tight">Personal Mentorship Over Overcrowded Halls</h2>
+            <p class="text-ink-500 leading-relaxed text-[15px]">
+              We believe meaningful learning happens when teachers know each student's pace, notebook habits, and recurring doubts. That is why MCC keeps classrooms structured and disciplined for both Class 9–10 foundation students and Class 11–12 competitive aspirants preparing for JEE, NEET, and MHT-CET.
+            </p>
+            <div class="grid sm:grid-cols-3 gap-4 pt-2">
+              <div class="bg-[#f9f9fb] rounded-xl p-5 border border-gray-100">
+                <div class="text-2xl font-extrabold text-brand-600">2016</div>
+                <div class="text-xs font-medium text-ink-500 mt-1">Serving Khamgaon since</div>
+              </div>
+              <div class="bg-[#f9f9fb] rounded-xl p-5 border border-gray-100">
+                <div class="flex items-center gap-1 text-2xl font-extrabold text-ink-900">
+                  5.0 <i data-lucide="star" class="w-4 h-4 text-brand-500 fill-brand-500"></i>
+                </div>
+                <div class="text-xs font-medium text-ink-500 mt-1">Public listing rating</div>
+              </div>
+              <div class="bg-[#f9f9fb] rounded-xl p-5 border border-gray-100">
+                <div class="text-2xl font-extrabold text-ink-900">Small</div>
+                <div class="text-xs font-medium text-ink-500 mt-1">Attention-first batches</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Services / Pillars -->
+        <div>
+          <h2 class="text-2xl font-bold text-ink-900 mb-6">How We Support Every Student</h2>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="p-6 rounded-2xl bg-[#f9f9fb] border border-gray-100 hover:border-brand-200 transition">
+              <div class="w-11 h-11 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center mb-4">
+                <i data-lucide="users" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-bold text-ink-900">Individual Attention</h3>
+              <p class="text-sm text-ink-500 mt-2 leading-relaxed">Limited seating per batch ensures every student can ask doubts freely.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-[#f9f9fb] border border-gray-100 hover:border-brand-200 transition">
+              <div class="w-11 h-11 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center mb-4">
+                <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-bold text-ink-900">Regular Test Series</h3>
+              <p class="text-sm text-ink-500 mt-2 leading-relaxed">Chapter-wise academic &amp; objective mock tests modeled on exam patterns.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-[#f9f9fb] border border-gray-100 hover:border-brand-200 transition">
+              <div class="w-11 h-11 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center mb-4">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-bold text-ink-900">Doubt-Solving Clinics</h3>
+              <p class="text-sm text-ink-500 mt-2 leading-relaxed">Dedicated sessions to clear tricky numericals and concept gaps quickly.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-[#f9f9fb] border border-gray-100 hover:border-brand-200 transition">
+              <div class="w-11 h-11 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center mb-4">
+                <i data-lucide="bar-chart-2" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-bold text-ink-900">Parent Updates</h3>
+              <p class="text-sm text-ink-500 mt-2 leading-relaxed">Clear feedback on attendance, test scores, and revision priorities.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: COURSES ==================== -->
+    <section id="page-courses" class="page-view hidden bg-white">
+      <div class="bg-[#f5f5f6] border-b border-gray-200/70 py-14">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-widest text-brand-600">Our Courses</span>
+            <h1 class="text-3xl sm:text-4xl font-bold text-ink-900 mt-2 tracking-tight">Programs Offered at MCC</h1>
+            <p class="text-ink-500 mt-2 max-w-2xl text-base">
+              Structured coaching for Class 9th &amp; 10th (Foundation + Academic) and Class 11th &amp; 12th (JEE, NEET, MHT-CET).
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-[#111214] text-white">All Courses</button>
+            <button type="button" data-filter="foundation" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-ink-700 border border-gray-200 hover:bg-brand-50 hover:text-brand-600">Class 9 &amp; 10</button>
+            <button type="button" data-filter="entrance" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-ink-700 border border-gray-200 hover:bg-brand-50 hover:text-brand-600">Class 11 &amp; 12</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14 space-y-16">
+        <div>
+          <!-- Active Search Status -->
+          <div id="searchStatusBar" class="hidden mb-6 flex items-center justify-between bg-brand-50 border border-brand-100 rounded-lg px-4 py-2.5 text-sm">
+            <span id="searchStatusText" class="text-ink-700"></span>
+            <button id="clearSearchBtn" type="button" class="text-xs font-semibold text-brand-600 hover:text-brand-700">Clear search</button>
+          </div>
+
+          <div id="coursesGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: FACULTY ==================== -->
+    <section id="page-faculty" class="page-view hidden bg-white">
+      <div class="bg-[#f5f5f6] border-b border-gray-200/70 py-14">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+          <span class="text-xs font-semibold uppercase tracking-widest text-brand-600">Our Teachers</span>
+          <h1 class="text-3xl sm:text-4xl font-bold text-ink-900 mt-2 tracking-tight">Meet Our Faculty</h1>
+          <p class="text-ink-500 mt-2 max-w-2xl text-base">
+            Experienced educators dedicated to building deep conceptual clarity and strong exam confidence. Open slots below are reserved for additional Physics, Chemistry, and Biology teachers.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14">
+        <div id="facultyGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically: 2 named Maths teachers + 4 open slots for Bio/Chemistry/Physics -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: RESULTS ==================== -->
+    <section id="page-results" class="page-view hidden bg-white">
+      <div class="bg-[#f5f5f6] border-b border-gray-200/70 py-14">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-widest text-brand-600">Our Achievements</span>
+            <h1 class="text-3xl sm:text-4xl font-bold text-ink-900 mt-2 tracking-tight">Student Results &amp; Toppers</h1>
+            <p class="text-ink-500 mt-2 max-w-2xl text-base">
+              This page is ready for your official student scores, percentages, and exam ranks. Add topper photos and details whenever you're ready.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14">
+        <!-- Info Banner -->
+        <div class="mb-8 rounded-xl bg-brand-50 border border-brand-100 p-4 flex items-start gap-3">
+          <i data-lucide="info" class="w-5 h-5 text-brand-600 shrink-0 mt-0.5"></i>
+          <div class="text-sm text-ink-700">
+            <strong class="text-ink-900">Results section ready:</strong> Below are clean template slots for your toppers. No placeholder names or scores are shown until you provide your actual results.
+          </div>
+        </div>
+
+        <div id="resultsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 6: CONTACT ==================== -->
+    <section id="page-contact" class="page-view hidden bg-white">
+      <div class="bg-[#f5f5f6] border-b border-gray-200/70 py-14">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+          <span class="text-xs font-semibold uppercase tracking-widest text-brand-600">Contact Us</span>
+          <h1 class="text-3xl sm:text-4xl font-bold text-ink-900 mt-2 tracking-tight">Visit Matoshri Coaching Classes</h1>
+          <p class="text-ink-500 mt-2 max-w-2xl text-base">
+            Reach out for admissions, batch timings, or to book a free demo lecture at our Shivalay Vihar center.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14">
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <div class="flex items-start gap-3.5 p-5 rounded-xl bg-[#f9f9fb] border border-gray-100">
+              <div class="w-10 h-10 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="font-bold text-ink-900 text-sm">Campus Address</div>
+                <div class="text-sm text-ink-500 mt-0.5">Behind Sunny Palace, Shivalay Vihar,<br>Khamgaon, Maharashtra</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5 p-5 rounded-xl bg-[#f9f9fb] border border-gray-100">
+              <div class="w-10 h-10 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center shrink-0">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="font-bold text-ink-900 text-sm">Office Hours</div>
+                <div class="text-sm text-ink-500 mt-0.5">Monday – Saturday (confirm desk hours on visit)</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5 p-5 rounded-xl bg-[#f9f9fb] border border-gray-100">
+              <div class="w-10 h-10 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center shrink-0">
+                <i data-lucide="phone" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="font-bold text-ink-900 text-sm">Phone &amp; Email</div>
+                <div class="text-sm text-ink-500 mt-0.5">Add official phone number and email when publishing live.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="bg-[#f9f9fb] rounded-2xl border border-gray-200/80 p-6 sm:p-8">
+              <h2 class="text-xl font-bold text-ink-900">Admission Enquiry</h2>
+              <p class="text-xs text-ink-500 mt-1 mb-5">Submissions are sent directly to MCC's Supabase database (with local backup if offline).</p>
+
+              <form id="contactForm" class="space-y-4">
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="cName" class="block text-xs font-semibold text-ink-700 mb-1.5">Student / Parent Name *</label>
+                    <input id="cName" type="text" required placeholder="Full name" class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400">
+                  </div>
+                  <div>
+                    <label for="cPhone" class="block text-xs font-semibold text-ink-700 mb-1.5">Mobile Number *</label>
+                    <input id="cPhone" type="tel" required placeholder="10-digit mobile number" pattern="[0-9+\-\s]{10,15}" class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400">
+                  </div>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="cCourse" class="block text-xs font-semibold text-ink-700 mb-1.5">Course *</label>
+                    <select id="cCourse" required class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400">
+                      <option value="Class 9 (Foundation + Academic)">Class 9 (Foundation + Academic)</option>
+                      <option value="Class 10 (Foundation + Academic)" selected>Class 10 (Foundation + Academic)</option>
+                      <option value="Class 11 & 12 — JEE">Class 11 &amp; 12 — JEE</option>
+                      <option value="Class 11 & 12 — NEET">Class 11 &amp; 12 — NEET</option>
+                      <option value="Class 11 & 12 — MHT-CET">Class 11 &amp; 12 — MHT-CET</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="cShift" class="block text-xs font-semibold text-ink-700 mb-1.5">Preferred Shift</label>
+                    <select id="cShift" class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400">
+                      <option value="Morning">Morning</option>
+                      <option value="Afternoon">Afternoon</option>
+                      <option value="Evening" selected>Evening</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label for="cMessage" class="block text-xs font-semibold text-ink-700 mb-1.5">Message (Optional)</label>
+                  <textarea id="cMessage" rows="3" placeholder="Any questions about batches or demo dates..." class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400 resize-none"></textarea>
+                </div>
+                <button type="submit" class="inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-7 py-3 rounded-lg shadow-sm transition">
+                  <span>Submit Enquiry</span>
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Shared Sleek Footer -->
+  <footer class="bg-[#111214] text-white border-t border-black py-10 mt-auto">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="assets/mcc-logo.png" alt="MCC Logo" class="h-9 w-9 rounded-full object-contain bg-white p-0.5 ring-1 ring-gray-200">
+        <div class="text-sm font-semibold text-white">Matoshri Coaching Classes <span class="text-gray-400 font-normal">· Khamgaon</span></div>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-5 text-xs font-medium text-gray-300">
+        <a href="#/home" data-route="home" class="hover:text-brand-600 transition">Home</a>
+        <a href="#/about" data-route="about" class="hover:text-brand-600 transition">About</a>
+        <a href="#/courses" data-route="courses" class="hover:text-brand-600 transition">Courses</a>
+        <a href="#/faculty" data-route="faculty" class="hover:text-brand-600 transition">Faculty</a>
+        <a href="#/results" data-route="results" class="hover:text-brand-600 transition">Results</a>
+        <a href="#/contact" data-route="contact" class="hover:text-brand-600 transition">Contact</a>
+      </div>
+      <div class="text-xs text-gray-400">© 2026 MCC · The Future Begins Here</div>
+    </div>
+  </footer>
+
+  <!-- Syllabus Modal -->
+  <div id="syllabusModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-gray-200 overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-6 py-4 bg-brand-50 border-b border-brand-100 flex items-center justify-between">
+        <div>
+          <div id="sylCategory" class="text-[11px] font-bold uppercase tracking-wider text-brand-600"></div>
+          <h3 id="sylTitle" class="text-lg font-bold text-ink-900 mt-0.5"></h3>
+        </div>
+        <button id="closeSyllabusBtn" type="button" aria-label="Close" class="p-1.5 rounded-lg text-ink-500 hover:bg-white hover:text-ink-900 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="sylBody" class="p-6 overflow-y-auto space-y-4 text-sm text-ink-700"></div>
+      <div class="px-6 py-4 bg-[#f9f9fb] border-t border-gray-100 flex items-center justify-end gap-3">
+        <button id="sylCloseFooter" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold text-ink-700 hover:bg-gray-200 transition">Close</button>
+        <button id="sylEnquireBtn" type="button" class="px-5 py-2 rounded-lg text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white transition">Register for Course</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Register / Demo Modal -->
+  <div id="enquiryModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-gray-200 overflow-hidden">
+      <div class="px-6 py-4 bg-brand-50 border-b border-brand-100 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-bold text-ink-900">Register for a Free Demo</h3>
+          <p class="text-xs text-ink-500 mt-0.5">Matoshri Coaching Classes · Khamgaon</p>
+        </div>
+        <button id="closeEnquiryBtn" type="button" aria-label="Close" class="p-1.5 rounded-lg text-ink-500 hover:bg-white hover:text-ink-900 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="modalForm" class="p-6 space-y-4">
+        <div>
+          <label for="mName" class="block text-xs font-semibold text-ink-700 mb-1">Student / Parent Name *</label>
+          <input id="mName" type="text" required placeholder="Full name" class="w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400">
+        </div>
+        <div>
+          <label for="mPhone" class="block text-xs font-semibold text-ink-700 mb-1">Mobile Number *</label>
+          <input id="mPhone" type="tel" required placeholder="10-digit number" pattern="[0-9+\-\s]{10,15}" class="w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400">
+        </div>
+        <div>
+          <label for="mCourse" class="block text-xs font-semibold text-ink-700 mb-1">Select Course *</label>
+          <select id="mCourse" class="w-full rounded-lg border border-gray-200 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400">
+            <option value="Class 9 (Foundation + Academic)">Class 9 (Foundation + Academic)</option>
+            <option value="Class 10 (Foundation + Academic)" selected>Class 10 (Foundation + Academic)</option>
+            <option value="Class 11 & 12 — JEE">Class 11 &amp; 12 — JEE</option>
+            <option value="Class 11 & 12 — NEET">Class 11 &amp; 12 — NEET</option>
+            <option value="Class 11 & 12 — MHT-CET">Class 11 &amp; 12 — MHT-CET</option>
+          </select>
+        </div>
+        <div>
+          <label for="mShift" class="block text-xs font-semibold text-ink-700 mb-1">Preferred Shift</label>
+          <select id="mShift" class="w-full rounded-lg border border-gray-200 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400">
+            <option value="Morning">Morning</option>
+            <option value="Afternoon">Afternoon</option>
+            <option value="Evening" selected>Evening</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-2.5 rounded-lg shadow-sm transition">
+          Confirm Registration
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Saved Enquiries Modal -->
+  <div id="savedModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-gray-200 overflow-hidden max-h-[85vh] flex flex-col">
+      <div class="px-6 py-4 bg-[#111214] text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-white">Saved Enquiries (Preview)</h3>
+          <p class="text-xs text-gray-300 mt-0.5">Stored locally in your browser</p>
+        </div>
+        <button id="closeSavedBtn" type="button" aria-label="Close" class="p-1.5 rounded-lg text-gray-300 hover:bg-white/15 hover:text-white transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="savedList" class="p-5 overflow-y-auto space-y-3 text-sm"></div>
+      <div class="px-5 py-3 bg-[#f9f9fb] border-t border-gray-200 flex items-center justify-between">
+        <button id="clearSavedBtn" type="button" class="text-xs font-semibold text-brand-600 hover:text-brand-700">Clear All</button>
+        <button id="savedCloseFooter" type="button" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-gray-200 hover:bg-gray-300 text-ink-900 transition">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-[#111214] text-white px-4 py-3 rounded-xl shadow-2xl border border-white/10 flex items-start gap-3">
+    <div class="w-6 h-6 rounded-full bg-brand-600 flex items-center justify-center shrink-0 mt-0.5">
+      <i data-lucide="check" class="w-3.5 h-3.5 text-white"></i>
+    </div>
+    <div class="text-xs leading-relaxed">
+      <div id="toastTitle" class="font-bold text-white"></div>
+      <div id="toastMsg" class="text-gray-300 mt-0.5"></div>
+    </div>
+  </div>
+
+  <script>
+    // --- Data ---
+    const COURSES = [
+      {
+        id: 'class-9',
+        category: 'foundation',
+        tag: 'Class 9 · Foundation + Academic',
+        title: 'Class 9 (Foundation + Academic)',
+        subjects: ['Mathematics', 'Science', 'English'],
+        summary: 'Strong school academic mastery paired with analytical foundation habits for future competitive exams.',
+        highlights: [
+          'Complete academic syllabus with clear concept notes',
+          'Logical problem solving & foundation worksheets',
+          'Weekly chapter tests with detailed feedback',
+          'Personal doubt-solving support in small batches'
+        ]
+      },
+      {
+        id: 'class-10',
+        category: 'foundation',
+        tag: 'Class 10 · Foundation + Academic',
+        title: 'Class 10 (Foundation + Academic)',
+        subjects: ['Maths I & II', 'Science I & II', 'English'],
+        featured: true,
+        summary: 'Board exam excellence combined with strong conceptual grounding for Class 11–12 Science entrances.',
+        highlights: [
+          'Full board syllabus + past-paper practice',
+          'Structured foundation bridge for JEE / NEET / MHT-CET',
+          'Regular unit tests & full-syllabus mock exams',
+          'Answer presentation and time-management guidance'
+        ]
+      },
+      {
+        id: 'jee',
+        category: 'entrance',
+        tag: 'Class 11 & 12 · Engineering',
+        title: 'Class 11 & 12 — JEE',
+        subjects: ['Physics', 'Chemistry', 'Mathematics'],
+        featured: true,
+        summary: 'Rigorous concept-first preparation for JEE Main & Advanced alongside Class 11–12 board alignment.',
+        highlights: [
+          'In-depth PCM theory & high-level numerical solving',
+          'Graded daily practice problems & MCQ test series',
+          'Error analysis & exam-strategy mentoring',
+          'Dedicated doubt clinics for tricky derivations'
+        ]
+      },
+      {
+        id: 'neet',
+        category: 'entrance',
+        tag: 'Class 11 & 12 · Medical',
+        title: 'Class 11 & 12 — NEET',
+        subjects: ['Physics', 'Chemistry', 'Biology'],
+        summary: 'Focused medical entrance coaching emphasizing NCERT mastery, speed, and high-accuracy MCQ solving.',
+        highlights: [
+          'Line-by-line NCERT Biology & Chemistry coverage',
+          'Step-by-step Physics numerical coaching for medical aspirants',
+          'Timed OMR / objective mock tests & revision cycles',
+          'Individual progress tracking & parent updates'
+        ]
+      },
+      {
+        id: 'mht-cet',
+        category: 'entrance',
+        tag: 'Class 11 & 12 · State Entrance',
+        title: 'Class 11 & 12 — MHT-CET',
+        subjects: ['Physics', 'Chemistry', 'Maths / Biology'],
+        summary: 'Targeted preparation built around Maharashtra HSC textbooks, speed drills, and full-length CET mocks.',
+        highlights: [
+          'HSC board syllabus mastery + CET shortcut techniques',
+          'Topic-wise MCQ banks for PCM & PCB streams',
+          'Full-length timed mock exams for speed & accuracy',
+          'Personal revision plans ahead of final exams'
+        ]
+      }
+    ];
+
+    const FACULTY = [
+      {
+        name: 'Sandeep Raut Sir',
+        subject: 'Mathematics',
+        experience: '12 Years Experience',
+        isPlaceholder: false
+      },
+      {
+        name: 'Sachin Belokar Sir',
+        subject: 'Mathematics',
+        experience: '10+ Years Experience',
+        isPlaceholder: false
+      },
+      {
+        name: 'Faculty Name (To Be Added)',
+        subject: 'Physics',
+        experience: 'Experience to be added',
+        isPlaceholder: true
+      },
+      {
+        name: 'Faculty Name (To Be Added)',
+        subject: 'Chemistry',
+        experience: 'Experience to be added',
+        isPlaceholder: true
+      },
+      {
+        name: 'Faculty Name (To Be Added)',
+        subject: 'Biology',
+        experience: 'Experience to be added',
+        isPlaceholder: true
+      },
+      {
+        name: 'Faculty Name (To Be Added)',
+        subject: 'Physics / Chemistry / Biology',
+        experience: 'Experience to be added',
+        isPlaceholder: true
+      }
+    ];
+
+    const RESULT_SLOTS = [
+      { exam: 'Class 10', label: 'Class 10 Topper Slot #1' },
+      { exam: 'Class 10', label: 'Class 10 Topper Slot #2' },
+      { exam: 'JEE', label: 'JEE Achiever Slot #1' },
+      { exam: 'NEET', label: 'NEET Achiever Slot #1' },
+      { exam: 'MHT-CET', label: 'MHT-CET Achiever Slot #1' },
+      { exam: 'MHT-CET', label: 'MHT-CET Achiever Slot #2' }
+    ];
+
+    // --- State ---
+    const VALID_PAGES = ['home', 'about', 'courses', 'faculty', 'results', 'contact'];
+    const STORAGE_KEY = 'mcc_enquiries_v2';
+    let enquiries = (() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) { return []; }
+    })();
+
+    let activeFilter = 'all';
+    let searchQuery = '';
+    let currentSyllabusCourse = null;
+
+    function saveEnquiries() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(enquiries)); } catch (e) {}
+    }
+
+    // --- Multi-Page Router ---
+    function navigateTo(pageName) {
+      const target = VALID_PAGES.includes(pageName) ? pageName : 'home';
+      document.querySelectorAll('.page-view').forEach(sec => sec.classList.add('hidden'));
+      const activeSection = document.getElementById(`page-${target}`);
+      if (activeSection) activeSection.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.toggle('nav-active', link.dataset.route === target);
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.classList.toggle('text-brand-600', link.dataset.route === target);
+        link.classList.toggle('bg-brand-50', link.dataset.route === target);
+      });
+
+      document.getElementById('mobileMenu').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function syncRouteFromHash() {
+      const raw = (window.location.hash || '#/home').replace(/^#\/?/, '').trim().toLowerCase();
+      navigateTo(raw || 'home');
+    }
+
+    // --- Render Courses ---
+    function renderCourses() {
+      const grid = document.getElementById('coursesGrid');
+      const statusBar = document.getElementById('searchStatusBar');
+      const statusText = document.getElementById('searchStatusText');
+
+      let items = COURSES.filter(c => activeFilter === 'all' || c.category === activeFilter);
+      if (searchQuery.trim()) {
+        const q = searchQuery.toLowerCase();
+        items = items.filter(c =>
+          c.title.toLowerCase().includes(q) ||
+          c.tag.toLowerCase().includes(q) ||
+          c.summary.toLowerCase().includes(q) ||
+          c.subjects.some(s => s.toLowerCase().includes(q))
+        );
+        statusBar.classList.remove('hidden');
+        statusText.textContent = `Showing ${items.length} course${items.length === 1 ? '' : 's'} matching "${searchQuery}"`;
+      } else {
+        statusBar.classList.add('hidden');
+      }
+
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-[#f9f9fb] rounded-2xl border border-gray-200 text-sm text-ink-500">No matching courses found for "${searchQuery}". Try searching for Class 9, Class 10, JEE, NEET, or MHT-CET.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(course => `
+        <article class="flex flex-col bg-white rounded-2xl border ${course.featured ? 'border-brand-200 ring-1 ring-brand-100' : 'border-gray-200/90'} shadow-sm hover:shadow-md transition-all p-6">
+          <h3 class="text-lg font-bold text-ink-900">${course.title}</h3>
+          <p class="text-sm text-ink-500 mt-2.5 leading-relaxed flex-1">${course.summary}</p>
+          <div class="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-gray-100">
+            ${course.subjects.map(s => `<span class="text-[11px] font-medium bg-[#f5f5f6] text-ink-700 px-2.5 py-1 rounded-md">${s}</span>`).join('')}
+          </div>
+          <div class="mt-5 flex items-center gap-2.5">
+            <button type="button" data-syllabus-id="${course.id}" class="flex-1 py-2.5 rounded-lg border border-gray-300 hover:border-[#111214] hover:bg-[#111214] text-xs font-semibold text-[#111214] hover:text-white transition">View Details</button>
+            <button type="button" data-enquire-course="${course.title}" class="flex-1 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">Register</button>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('[data-syllabus-id]').forEach(btn => {
+        btn.addEventListener('click', () => openSyllabus(btn.dataset.syllabusId));
+      });
+      grid.querySelectorAll('[data-enquire-course]').forEach(btn => {
+        btn.addEventListener('click', () => openEnquiryModal(btn.dataset.enquireCourse));
+      });
+    }
+
+    // --- Render Faculty ---
+    function renderFaculty() {
+      const grid = document.getElementById('facultyGrid');
+      grid.innerHTML = FACULTY.map(f => `
+        <article class="bg-white rounded-2xl border ${f.isPlaceholder ? 'border-dashed border-gray-300' : 'border-gray-200/90 shadow-sm hover:shadow-md'} p-6 flex flex-col items-center text-center transition">
+          <!-- Reserved Photo Space -->
+          <div class="w-32 h-32 rounded-2xl border-2 border-dashed ${f.isPlaceholder ? 'border-gray-300 bg-[#f9f9fb]' : 'border-brand-200 bg-brand-50/70'} flex flex-col items-center justify-center gap-1.5 mb-5">
+            <i data-lucide="user" class="w-9 h-9 ${f.isPlaceholder ? 'text-gray-400' : 'text-brand-400'}"></i>
+            <span class="text-[10px] font-semibold uppercase tracking-wider ${f.isPlaceholder ? 'text-gray-400' : 'text-brand-500'}">Photo Space</span>
+          </div>
+
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-semibold ${f.isPlaceholder ? 'bg-gray-100 text-ink-500' : 'bg-brand-50 text-brand-600'} mb-2.5">
+            ${f.subject}
+          </span>
+          <h3 class="text-lg font-bold ${f.isPlaceholder ? 'text-ink-500' : 'text-ink-900'}">${f.name}</h3>
+          <p class="text-xs font-medium text-ink-500 mt-1">${f.experience}</p>
+        </article>
+      `).join('');
+    }
+
+    // --- Render Results Slots ---
+    function renderResults() {
+      const grid = document.getElementById('resultsGrid');
+      const items = RESULT_SLOTS;
+
+      grid.innerHTML = items.map(r => `
+        <article class="bg-[#f9f9fb] rounded-2xl border-2 border-dashed border-gray-300 p-6 flex flex-col items-center text-center">
+          <div class="w-24 h-24 rounded-full border-2 border-dashed border-brand-200 bg-white flex flex-col items-center justify-center gap-1 mb-4">
+            <i data-lucide="award" class="w-7 h-7 text-brand-400"></i>
+            <span class="text-[9px] font-semibold uppercase tracking-wider text-ink-400">Photo</span>
+          </div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-brand-50 text-brand-600 mb-2">${r.exam}</span>
+          <h3 class="text-base font-bold text-ink-700">${r.label}</h3>
+          <p class="text-xs text-ink-400 mt-1">Student Name · Score / Percentile · Year</p>
+        </article>
+      `).join('');
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function openSyllabus(courseId) {
+      const course = COURSES.find(c => c.id === courseId);
+      if (!course) return;
+      currentSyllabusCourse = course;
+      document.getElementById('sylCategory').textContent = course.tag;
+      document.getElementById('sylTitle').textContent = course.title;
+      document.getElementById('sylBody').innerHTML = `
+        <p class="leading-relaxed">${course.summary}</p>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-brand-600 mb-2">Subjects</h4>
+          <div class="flex flex-wrap gap-2">
+            ${course.subjects.map(s => `<span class="px-3 py-1 rounded-lg bg-brand-50 text-brand-700 font-semibold text-xs">${s}</span>`).join('')}
+          </div>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-brand-600 mb-2">Program Highlights</h4>
+          <ul class="space-y-2">
+            ${course.highlights.map(h => `
+              <li class="flex items-start gap-2.5">
+                <span class="w-4 h-4 rounded-full bg-brand-600 text-white text-[10px] flex items-center justify-center shrink-0 mt-0.5 font-bold">✓</span>
+                <span>${h}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `;
+      document.getElementById('syllabusModal').classList.remove('hidden');
+    }
+    function closeSyllabus() { document.getElementById('syllabusModal').classList.add('hidden'); }
+
+    function openEnquiryModal(courseTitle = '', shift = '') {
+      const courseEl = document.getElementById('mCourse');
+      const shiftEl = document.getElementById('mShift');
+      if (courseTitle) {
+        const match = Array.from(courseEl.options).find(o => o.value === courseTitle || courseTitle.includes(o.value));
+        if (match) courseEl.value = match.value;
+      }
+      if (shift) shiftEl.value = shift;
+      document.getElementById('enquiryModal').classList.remove('hidden');
+    }
+    function closeEnquiryModal() { document.getElementById('enquiryModal').classList.add('hidden'); }
+
+    function updateSavedBadge() {
+      document.getElementById('savedCountBadge').textContent = String(enquiries.length);
+    }
+    function renderSavedModal() {
+      const container = document.getElementById('savedList');
+      if (enquiries.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-ink-500 text-sm">No enquiries submitted yet.</div>`;
+        return;
+      }
+      container.innerHTML = enquiries.slice().reverse().map(e => `
+        <div class="p-4 rounded-xl bg-[#f9f9fb] border border-gray-200/80">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-bold text-ink-900">${e.name}</div>
+            <span class="text-[10px] font-semibold text-brand-600 bg-brand-50 px-2 py-0.5 rounded-full">${e.shift}</span>
+          </div>
+          <div class="text-xs text-ink-500 mt-1">${e.course} · ${e.phone}</div>
+          ${e.message ? `<div class="text-xs text-ink-500 mt-2 italic">“${e.message}”</div>` : ''}
+          <div class="text-[10px] text-ink-400 mt-2">${e.time}</div>
+        </div>
+      `).join('');
+    }
+
+    let toastTimer = null;
+    function showToast(title, msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 4200);
+    }
+
+    const SUPABASE_URL = 'https://mgrirlyxqfekvlerqcdf.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1ncmlybHl4cWZla3ZsZXJxY2RmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNDE3ODYsImV4cCI6MjExMjkxNzc4Nn0.Fekg7XetvxTT8gCCEb4b1BGQsTaIuYGvMLJZpkua7Ok';
+
+    async function handleEnquirySubmit({ name, phone, course, shift, message }, submitBtn) {
+      const cleanName = name.trim();
+      const cleanPhone = phone.trim();
+      const cleanMessage = (message || '').trim();
+      const entry = {
+        id: Date.now(),
+        name: cleanName,
+        phone: cleanPhone,
+        course,
+        shift,
+        message: cleanMessage,
+        time: new Date().toLocaleString()
+      };
+
+      const origText = submitBtn ? submitBtn.innerHTML : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting...';
+      }
+
+      let savedToSupabase = false;
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/enquiries`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+            'Prefer': 'return=minimal'
+          },
+          body: JSON.stringify({
+            name: cleanName,
+            phone: cleanPhone,
+            course,
+            shift,
+            message: cleanMessage || null
+          })
+        });
+        if (!res.ok) {
+          const errText = await res.text();
+          console.warn('Supabase insert error:', res.status, errText);
+        } else {
+          savedToSupabase = true;
+        }
+      } catch (err) {
+        console.warn('Supabase network error:', err);
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = origText;
+          if (window.lucide && typeof window.lucide.createIcons === 'function') {
+            window.lucide.createIcons();
+          }
+        }
+      }
+
+      enquiries.push(entry);
+      saveEnquiries();
+      updateSavedBadge();
+
+      if (savedToSupabase) {
+        showToast('Enquiry Submitted', `Thanks, ${cleanName}! Saved to Supabase for ${course}.`);
+      } else {
+        showToast('Saved Locally', `Could not reach Supabase right now — kept locally in your browser. Verify the enquiries table & RLS policy.`);
+      }
+      return savedToSupabase;
+    }
+
+    function syncFilterButtons() {
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        const isActive = b.dataset.filter === activeFilter;
+        b.classList.toggle('bg-[#111214]', isActive);
+        b.classList.toggle('text-white', isActive);
+        b.classList.toggle('bg-white', !isActive);
+        b.classList.toggle('text-ink-700', !isActive);
+        b.classList.toggle('border', !isActive);
+        b.classList.toggle('border-gray-200', !isActive);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCourses();
+      renderFaculty();
+      renderResults();
+      updateSavedBadge();
+      syncRouteFromHash();
+
+      window.addEventListener('hashchange', syncRouteFromHash);
+
+      document.querySelectorAll('[data-route]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const r = link.dataset.route;
+          window.location.hash = `#/${r}`;
+          navigateTo(r);
+        });
+      });
+
+      // Hero search routes to Courses page
+      document.getElementById('heroSearchForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        searchQuery = document.getElementById('heroSearchInput').value.trim();
+        activeFilter = 'all';
+        syncFilterButtons();
+        renderCourses();
+        window.location.hash = '#/courses';
+        navigateTo('courses');
+      });
+
+      document.querySelectorAll('[data-quick-search]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const term = btn.dataset.quickSearch;
+          document.getElementById('heroSearchInput').value = term;
+          searchQuery = term;
+          activeFilter = 'all';
+          syncFilterButtons();
+          renderCourses();
+          window.location.hash = '#/courses';
+          navigateTo('courses');
+        });
+      });
+
+      document.getElementById('clearSearchBtn').addEventListener('click', () => {
+        searchQuery = '';
+        document.getElementById('heroSearchInput').value = '';
+        renderCourses();
+      });
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          syncFilterButtons();
+          renderCourses();
+        });
+      });
+
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.toggle('hidden');
+      });
+
+      document.querySelectorAll('[data-open-enquiry]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('mobileMenu').classList.add('hidden');
+          openEnquiryModal();
+        });
+      });
+
+      document.getElementById('closeSyllabusBtn').addEventListener('click', closeSyllabus);
+      document.getElementById('sylCloseFooter').addEventListener('click', closeSyllabus);
+      document.getElementById('sylEnquireBtn').addEventListener('click', () => {
+        const t = currentSyllabusCourse ? currentSyllabusCourse.title : '';
+        closeSyllabus();
+        openEnquiryModal(t);
+      });
+      document.getElementById('syllabusModal').addEventListener('click', e => {
+        if (e.target.id === 'syllabusModal') closeSyllabus();
+      });
+
+      document.getElementById('closeEnquiryBtn').addEventListener('click', closeEnquiryModal);
+      document.getElementById('enquiryModal').addEventListener('click', e => {
+        if (e.target.id === 'enquiryModal') closeEnquiryModal();
+      });
+
+      const closeSaved = () => document.getElementById('savedModal').classList.add('hidden');
+      document.getElementById('openSavedBtn').addEventListener('click', () => {
+        renderSavedModal();
+        document.getElementById('savedModal').classList.remove('hidden');
+      });
+      document.getElementById('closeSavedBtn').addEventListener('click', closeSaved);
+      document.getElementById('savedCloseFooter').addEventListener('click', closeSaved);
+      document.getElementById('savedModal').addEventListener('click', e => {
+        if (e.target.id === 'savedModal') closeSaved();
+      });
+      document.getElementById('clearSavedBtn').addEventListener('click', () => {
+        enquiries = [];
+        saveEnquiries();
+        updateSavedBadge();
+        renderSavedModal();
+        showToast('Cleared', 'All locally saved enquiries removed.');
+      });
+
+      document.getElementById('contactForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const btn = e.target.querySelector('button[type="submit"]');
+        await handleEnquirySubmit({
+          name: document.getElementById('cName').value,
+          phone: document.getElementById('cPhone').value,
+          course: document.getElementById('cCourse').value,
+          shift: document.getElementById('cShift').value,
+          message: document.getElementById('cMessage').value
+        }, btn);
+        e.target.reset();
+      });
+      document.getElementById('modalForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const btn = e.target.querySelector('button[type="submit"]');
+        await handleEnquirySubmit({
+          name: document.getElementById('mName').value,
+          phone: document.getElementById('mPhone').value,
+          course: document.getElementById('mCourse').value,
+          shift: document.getElementById('mShift').value,
+          message: 'Registered via modal'
+        }, btn);
+        e.target.reset();
+        closeEnquiryModal();
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeSyllabus();
+          closeEnquiryModal();
+          closeSaved();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
